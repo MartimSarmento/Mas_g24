@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>UniRent - App de Aluguer de Eletrodomésticos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <div class="brand">
+                <span class="logo-text">UniRent</span>
+                <span class="tagline">Conveniência e Flexibilidade</span>
+            </div>
+            <div id="userProfileArea" class="user-profile-badge">
+                </div>
+        </header>
+
+        <main class="app-content" id="appContent">
+            
+            <div id="screen-catalog" class="app-screen active">
+                <section class="hero-info">
+                    <h1>Aluguer de Eletrodomésticos para Estudantes</h1>
+                    <p>Equipe a sua habitação temporária durante o período académico sem custos iniciais elevados, com entrega, instalação e manutenção incluídas.</p>
+                </section>
+
+                <section class="search-filter-section">
+                    <div class="search-wrapper">
+                        <input type="text" id="catalogSearch" placeholder="Pesquisar eletrodomésticos..." oninput="handleFilterChange()">
+                    </div>
+                    <div class="filter-row">
+                        <select id="filterType" onchange="handleFilterChange()">
+                            <option value="">Todos os tipos</option>
+                            <option value="Frigorífico">Frigoríficos</option>
+                            <option value="Micro-ondas">Micro-ondas</option>
+                            <option value="Cozinha">Pequenos Eletrodomésticos</option>
+                        </select>
+                        <select id="filterPrice" onchange="handleFilterChange()">
+                            <option value="">Qualquer preço</option>
+                            <option value="10">Até 10€/mês</option>
+                            <option value="20">Até 20€/mês</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="suggestions-section">
+                    <h3>Sugestões Personalizadas</h3>
+                    <div class="suggestions-pill-box">
+                        <span class="pill active" onclick="setPreferenceFilter('')">Todos</span>
+                        <span class="pill" onclick="setPreferenceFilter('Estudante Solo')">Estudante Solo</span>
+                        <span class="pill" onclick="setPreferenceFilter('Casa Partilhada')">Casa Partilhada</span>
+                    </div>
+                </section>
+
+                <section class="products-section">
+                    <h3>Equipamentos Disponíveis</h3>
+                    <div id="productsGrid" class="products-grid">
+                        </div>
+                </section>
+            </div>
+
+            <div id="screen-services" class="app-screen">
+                <section class="screen-padding">
+                    <h2>Nossos Serviços Adicionais</h2>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">🚚</div>
+                        <h4>Logística de Entrega e Recolha</h4>
+                        <p><strong>Entrega Flexível:</strong> Agendamento conforme a sua disponibilidade estudantil.</p>
+                        <p><strong>Recolha Rápida:</strong> Processo ágil e sem burocracias no final do seu contrato.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🛠️</div>
+                        <h4>Instalação e Manutenção Eficiente</h4>
+                        <p><strong>Visualização Detalhada:</strong> Serviço de instalação rápido efetuado por técnicos qualificados.</p>
+                        <p><strong>Reportar Avarias:</strong> Notifique instantaneamente a equipa se houver problemas técnicos.</p>
+                    </div>
+                </section>
+            </div>
+
+            <div id="screen-rentals" class="app-screen">
+                <section class="screen-padding">
+                    <h2>Gestão de Alugueres e Avarias</h2>
+                    <div id="myRentalsSection">
+                        </div>
+                </section>
+            </div>
+
+            <div id="screen-admin" class="app-screen">
+                <section class="screen-padding">
+                    <div class="dashboard-header">
+                        <h2>Painel de Indicadores (Admin)</h2>
+                        <select id="adminTimeFilter" class="small-select" onchange="renderAdminDashboard()">
+                            <option value="diario">Diário</option>
+                            <option value="semanal" selected>Semanal</option>
+                            <option value="mensal">Mensal</option>
+                            <option value="vazio">Período Sem Dados (Exceção)</option>
+                        </select>
+                    </div>
+
+                    <div id="adminDashboardContent">
+                        </div>
+                </section>
+            </div>
+
+            <div id="screen-partner" class="app-screen">
+                <section class="screen-padding">
+                    <div class="dashboard-header">
+                        <h2>Partner Backoffice</h2>
+                        <div class="export-actions">
+                            <button class="btn-icon" onclick="triggerExport('Excel')" title="Exportar para Excel">📊 XLS</button>
+                            <button class="btn-icon" onclick="triggerExport('PDF')" title="Descarregar PDF">📄 PDF</button>
+                        </div>
+                    </div>
+
+                    <div class="partner-meta">
+                        <p>Parceiro Ativo: <strong>ElectroRent Aveiro</strong></p>
+                        <div class="reputation-badge">⭐ 4.8 / 5.0 (34 avaliações)</div>
+                    </div>
+
+                    <div class="metrics-row">
+                        <div class="metric-card small">
+                            <h5>Impressões</h5>
+                            <p class="metric-val">1,240</p>
+                        </div>
+                        <div class="metric-card small">
+                            <h5>Receita Líquida</h5>
+                            <p class="metric-val">420.00€</p>
+                        </div>
+                        <div class="metric-card small">
+                            <h5>Comissões</h5>
+                            <p class="metric-val">42.00€</p>
+                        </div>
+                    </div>
+
+                    <section class="benchmarking-container">
+                        <h4>Benchmarking de Desempenho (Global vs Média)</h4>
+                        <div class="bar-chart-group">
+                            <div class="bar-label">O Teu Negócio</div>
+                            <div class="bar-track"><div class="bar-fill user-bar" style="width: 85%">85%</div></div>
+                        </div>
+                        <div class="bar-chart-group">
+                            <div class="bar-label">Média da Plataforma</div>
+                            <div class="bar-track"><div class="bar-fill average-bar" style="width: 60%">60%</div></div>
+                        </div>
+                        <p class="benchmark-note">O seu desempenho está 25% acima da média global da plataforma UniRent.</p>
+                    </section>
+
+                    <section class="ranking-container">
+                        <h4>Ranking de Itens Alugados</h4>
+                        <ol class="ranking-list">
+                            <li>Mini-Frigorífico Vintage <span class="badge success">Mais Vendido</span></li>
+                            <li>Micro-ondas Digital 20L <span class="badge neutral">Estável</span></li>
+                            <li>Placa de Indução Portátil <span class="badge danger">Menos Vendido</span></li>
+                        </ol>
+                    </section>
+                </section>
+            </div>
+
+        </main>
+
+        <div id="authModal" class="modal-overlay">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Entrar na UniRent</h3>
+                    <button class="close-modal-btn" onclick="closeAuthModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                        <input type="hidden" id="authMode" value="login">
+                        
+                        <div class="form-group">
+                            <label for="authEmail">E-mail</label>
+                            <input type="email" id="authEmail" placeholder="exemplo@universidade.pt" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="authPassword">Palavra-passe</label>
+                            <input type="password" id="authPassword" placeholder="Sua senha" required>
+                        </div>
+                        <div class="form-group id-selector-group" id="roleSelectorWrapper">
+                            <label for="authRole">Perfil de Acesso (Simulação UML):</label>
+                            <select id="authRole">
+                                <option value="Estudante">Estudante Universitário (Atores: Estudante)</option>
+                                <option value="Admin">Administrador do Sistema (Atores: Admin)</option>
+                                <option value="Parceiro">Vendedor / Parceiro Integrado</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-block btn-primary">Confirmar Ação</button>
+                    </form>
+                    <div class="modal-toggle-text">
+                        <p id="modalTogglePrompt" onclick="toggleAuthMode()">Não tem conta? Registe-se aqui.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="detailsModal" class="modal-overlay">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3 id="detailsTitle">Detalhes do Equipamento</h3>
+                    <button class="close-modal-btn" onclick="closeDetailsModal()">&times;</button>
+                </div>
+                <div class="modal-body" id="detailsModalBody">
+                    </div>
+            </div>
+        </div>
+
+        <nav class="app-bottom-nav">
+            <button class="nav-item active" id="nav-catalog" onclick="switchScreen('screen-catalog', 'nav-catalog')">
+                <span class="nav-icon">🔍</span>
+                <span class="nav-label">Catálogo</span>
+            </button>
+            <button class="nav-item" id="nav-services" onclick="switchScreen('screen-services', 'nav-services')">
+                <span class="nav-icon">📦</span>
+                <span class="nav-label">Serviços</span>
+            </button>
+            <button class="nav-item" id="nav-rentals" onclick="switchScreen('screen-rentals', 'nav-rentals')">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Alugueres</span>
+            </button>
+            <button class="nav-item hiddable-nav" id="nav-admin" style="display:none;" onclick="switchScreen('screen-admin', 'nav-admin')">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Admin</span>
+            </button>
+            <button class="nav-item hiddable-nav" id="nav-partner" style="display:none;" onclick="switchScreen('screen-partner', 'nav-partner')">
+                <span class="nav-icon">🏪</span>
+                <span class="nav-label">Parceiro</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
